@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefHop | The Ultimate Private Dining Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Cinzel', 'serif'] },
+          colors: { brand: { 900: '#0a0a0a', gold: '#c5a880' } }
+        }
+      }
+    }
+  </script>
+  <style> html { scroll-behavior: smooth; } </style>
+</head>
+
+<body class="bg-brand-900 text-white min-h-screen flex flex-col font-sans selection:bg-brand-gold selection:text-brand-900 relative">
+
+  <div id="cinematic-bg" class="fixed inset-0 z-0 bg-cover bg-center transition-opacity duration-100 ease-out" 
+       style="background-image: linear-gradient(to bottom, rgba(10,10,10,0.3), rgba(10,10,10,0.95)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop');">
+  </div>
+
+  <nav class="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 w-full">
+      <div class="flex items-center justify-between w-full h-20">
+        
+        <a href="/index.html" class="font-serif text-brand-gold text-3xl font-bold tracking-widest drop-shadow-md">
+          ChefHop
+        </a>
+        
+        <div class="flex space-x-6 md:space-x-8 text-sm md:text-base font-serif text-gray-300 items-center">
+          <a href="/reserve.html" class="hover:text-brand-gold transition-colors">Reserve</a>
+          <a href="/apply.html" class="hover:text-brand-gold transition-colors">Careers</a>
+          <a href="/admin.html" class="px-5 py-2 bg-brand-gold/10 text-brand-gold rounded border border-brand-gold/30 hover:bg-brand-gold/20 transition-colors text-sm">Admin</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative h-screen flex items-center justify-center pt-20 z-10">
+    <div class="relative text-center px-4 max-w-4xl mx-auto mt-12">
+      <p class="text-brand-gold uppercase tracking-widest text-sm font-bold mb-6 drop-shadow-lg">Exclusive In-Home Dining</p>
+      <h1 class="font-serif text-5xl md:text-7xl leading-tight mb-6 font-semibold drop-shadow-2xl">The Restaurant Experience,<br>In Your Dining Room.</h1>
+      <p class="text-lg md:text-xl text-gray-200 font-light mb-10 max-w-2xl mx-auto drop-shadow-md">ChefHop connects you with elite culinary professionals who prepare, serve, and clean up bespoke tasting menus in the comfort of your own home.</p>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/reserve.html" class="px-8 py-4 bg-brand-gold hover:bg-yellow-600 text-black text-sm font-bold tracking-widest uppercase rounded-lg transition-all shadow-[0_0_20px_rgba(197,168,128,0.3)] w-full sm:w-auto text-center transform hover:-translate-y-1">
+          Book a Chef
+        </a>
+        <a href="#experiences" class="px-8 py-4 bg-black/50 border border-white/30 hover:border-white hover:bg-black/80 text-white text-sm font-bold tracking-widest uppercase rounded-lg transition-all w-full sm:w-auto text-center backdrop-blur-sm">
+          View Menus
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-black/60 backdrop-blur-sm border-y border-white/10 py-8 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between opacity-70 text-sm font-bold tracking-widest uppercase gap-6 md:gap-0">
+      <span>Michelin-Trained Staff</span>
+      <span class="hidden md:inline text-brand-gold">•</span>
+      <span>Fully Insured & Vetted</span>
+      <span class="hidden md:inline text-brand-gold">•</span>
+      <span>Immaculate Cleanup</span>
+      <span class="hidden md:inline text-brand-gold">•</span>
+      <span>500+ Five-Star Dinners</span>
+    </div>
+  </div>
+
+  <section class="py-24 relative z-10 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div class="relative group overflow-hidden rounded-2xl shadow-2xl border border-white/10">
+        <img src="chefhop2.jpg" alt="Chef plating food carefully" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+      </div>
+      
+      <div>
+        <h2 class="font-serif text-4xl text-white mb-6">Culinary Excellence, Verified.</h2>
+        <div class="w-16 h-1 bg-brand-gold mb-8"></div>
+        <p class="text-gray-300 font-light leading-relaxed mb-6">
+          Every chef on our platform passes a rigorous 4-stage vetting protocol, including a live tasting panel, background checks, and food safety certifications. 
+        </p>
+        <p class="text-gray-300 font-light leading-relaxed mb-8">
+          You aren't just hiring a cook; you are securing an elite professional dedicated to turning your kitchen into a sanctuary of high gastronomy. They bring the ingredients, the equipment, and the artistry.
+        </p>
+        <ul class="space-y-4 text-sm font-medium text-gray-200">
+          <li class="flex items-center gap-3"><span class="text-brand-gold text-lg">✓</span> Premium, locally-sourced ingredients</li>
+          <li class="flex items-center gap-3"><span class="text-brand-gold text-lg">✓</span> Custom menu tailoring for dietary restrictions</li>
+          <li class="flex items-center gap-3"><span class="text-brand-gold text-lg">✓</span> Complete kitchen sanitation post-service</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiences" class="py-24 relative z-10 bg-black/40 backdrop-blur-sm border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-serif text-4xl text-white mb-4">Curated Global Experiences</h2>
+        <div class="w-24 h-1 bg-brand-gold mx-auto mb-6"></div>
+        <p class="text-gray-300 max-w-2xl mx-auto font-light">Select a culinary journey tailored specifically to your palate.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer shadow-lg border border-white/10">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Italian Pasta">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <h3 class="font-serif text-2xl text-white mb-1">Authentic Italian</h3>
+            <p class="text-brand-gold text-xs font-bold uppercase tracking-wider">Handmade Pasta & Truffles</p>
+          </div>
+        </div>
+        
+        <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer shadow-lg border border-white/10">
+          <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Pan Asian Sushi">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <h3 class="font-serif text-2xl text-white mb-1">Pan-Asian</h3>
+            <p class="text-brand-gold text-xs font-bold uppercase tracking-wider">Sushi & Robatayaki</p>
+          </div>
+        </div>
+
+        <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer shadow-lg border border-white/10">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Indian Cuisine">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <h3 class="font-serif text-2xl text-white mb-1">Modern Indian</h3>
+            <p class="text-brand-gold text-xs font-bold uppercase tracking-wider">Heritage Spices & Smoke</p>
+          </div>
+        </div>
+
+        <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer shadow-lg border border-white/10">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="French Dessert">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <h3 class="font-serif text-2xl text-white mb-1">French Pastry</h3>
+            <p class="text-brand-gold text-xs font-bold uppercase tracking-wider">Artisan Desserts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 relative z-10">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white/5 p-12 rounded-2xl border border-white/10 text-center flex flex-col justify-center transition-transform hover:-translate-y-1 duration-300 backdrop-blur-md">
+        <h3 class="font-serif text-3xl mb-4 text-white">Host an Event</h3>
+        <p class="text-gray-400 mb-8 text-sm">Elevate your next dinner party, anniversary, or corporate gathering.</p>
+        <a href="/reserve.html" class="inline-block w-full px-6 py-4 bg-white text-black hover:bg-gray-200 text-sm font-bold tracking-widest uppercase rounded-lg transition-all shadow-lg">Make a Reservation</a>
+      </div>
+
+      <div class="bg-gradient-to-br from-brand-gold to-yellow-700 p-12 rounded-2xl text-center flex flex-col justify-center transition-transform hover:-translate-y-1 duration-300">
+        <h3 class="font-serif text-3xl mb-4 text-black font-bold">Culinary Careers</h3>
+        <p class="text-black/80 mb-8 text-sm font-medium">Join our exclusive roster of chefs and take control of your schedule.</p>
+        <a href="/apply.html" class="inline-block w-full px-6 py-4 bg-black text-white hover:bg-gray-900 text-sm font-bold tracking-widest uppercase rounded-lg transition-all shadow-lg border border-transparent hover:border-brand-gold">Apply as a Chef</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black py-10 border-t border-white/10 z-10 relative">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-xs">
+      <div class="font-serif text-lg text-brand-gold tracking-widest">CHEFHOP</div>
+      <p>&copy; 2026 ChefHop Culinary Experiences. All rights reserved.</p>
+      <div class="space-x-4">
+        <span class="hover:text-brand-gold cursor-pointer transition-colors">Privacy</span>
+        <span class="hover:text-brand-gold cursor-pointer transition-colors">Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const bg = document.getElementById('cinematic-bg');
+      // Calculate how far we've scrolled
+      const scrollPosition = window.scrollY;
+      
+      // Start fading out between 0px and 700px down
+      let opacity = 1 - (scrollPosition / 700);
+      
+      // Keep it slightly visible in the deep background, or cap at 0.05
+      if (opacity < 0.05) opacity = 0.05;
+      
+      // Apply the new opacity
+      bg.style.opacity = opacity;
+    });
+  </script>
+
+</body>
+</html>

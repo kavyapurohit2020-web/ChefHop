@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefHop | Premium Culinary Experiences</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+          colors: { brand: { 900: '#111827', gold: '#c5a880', light: '#f9fafb' } }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass-panel { background: rgba(255, 255, 255, 0.98); }
+    input:focus, select:focus { border-color: #c5a880; outline: none; box-shadow: 0 0 0 1px #c5a880; }
+  </style>
+</head>
+
+<body class="bg-brand-900 min-h-screen flex flex-col items-center justify-center p-4 md:p-8" 
+      style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
+
+<!-- Navigation Bar -->
+  <nav class="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 w-full">
+      <div class="flex items-center justify-between w-full h-20">
+        
+        <a href="/index.html" class="font-serif text-brand-gold text-3xl font-bold tracking-widest drop-shadow-md">
+          ChefHop
+        </a>
+        
+        <div class="flex space-x-6 md:space-x-8 text-sm md:text-base font-serif text-gray-300 items-center">
+          <a href="/reserve.html" class="hover:text-brand-gold transition-colors">Reserve</a>
+          <a href="/apply.html" class="hover:text-brand-gold transition-colors">Careers</a>
+          <a href="/admin.html" class="px-5 py-2 bg-brand-gold/10 text-brand-gold rounded border border-brand-gold/30 hover:bg-brand-gold/20 transition-colors text-sm">Admin</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="absolute inset-0 bg-brand-900/75"></div>
+
+  <main class="relative w-full max-w-4xl grid md:grid-cols-2 rounded-2xl overflow-hidden shadow-2xl glass-panel mt-24 z-10">
+
+    <div class="bg-brand-900 text-white p-10 md:p-14 flex flex-col justify-center relative">
+      <p class="text-brand-gold uppercase tracking-widest text-xs font-bold mb-4">Private Dining</p>
+      <h1 class="font-serif text-4xl md:text-5xl leading-tight mb-6">Elevate your next gathering.</h1>
+      <p class="font-light text-gray-300 leading-relaxed mb-8 text-sm">ChefHop brings elite culinary professionals directly to your kitchen. Book your bespoke menu today.</p>
+      <div class="mt-auto border-t border-gray-800 pt-6">
+        <p class="text-xs text-gray-400 font-medium tracking-wide">Trusted by 500+ households.</p>
+      </div>
+    </div>
+
+    <div class="p-10 md:p-14 bg-white">
+      <h2 class="font-serif text-3xl mb-2 text-brand-900">Reserve a Chef</h2>
+      <p class="text-sm text-gray-500 mb-8">Select your preferences below to initiate the booking protocol.</p>
+
+      <form id="bookingForm" class="space-y-6">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Host Name</label>
+          <input type="text" id="customerName" required placeholder="e.g., Kavya" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm transition-colors text-brand-900">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Cuisine Profile</label>
+          <select id="cuisine" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm transition-colors cursor-pointer text-brand-900 appearance-none">
+            <option value="Indo-Western Fusion">Indo-Western Fusion</option>
+            <option value="Authentic Punjabi">Authentic Punjabi</option>
+            <option value="South Indian Heritage">South Indian Heritage</option>
+            <option value="Classic Italian">Classic Italian</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Guest Count</label>
+          <input type="number" id="guestCount" required min="1" max="50" value="15" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm transition-colors text-brand-900">
+        </div>
+        <button type="submit" class="w-full mt-4 bg-brand-900 hover:bg-black text-white py-4 rounded-lg text-sm font-semibold tracking-wide transition-all transform hover:-translate-y-0.5 shadow-lg flex justify-center items-center">
+          Confirm Reservation
+        </button>
+      </form>
+
+      <div id="successMessage" class="hidden mt-8 p-5 bg-green-50 border border-green-200 rounded-lg text-green-800 text-sm text-center font-medium">
+        ✓ Booking successfully routed to our culinary team!
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button');
+      submitBtn.textContent = 'Processing...';
+
+      const bookingData = {
+        customerName: document.getElementById('customerName').value,
+        cuisine: document.getElementById('cuisine').value,
+        guestCount: document.getElementById('guestCount').value
+      };
+
+      try {
+        const response = await fetch('/api/bookings/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bookingData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          document.getElementById('bookingForm').style.display = 'none';
+          document.getElementById('successMessage').classList.remove('hidden');
+        } else {
+          alert("Transaction failed: " + result.error);
+          submitBtn.textContent = 'Confirm Reservation';
+        }
+      } catch (err) {
+        alert("Network communication error.");
+        submitBtn.textContent = 'Confirm Reservation';
+      }
+    });
+  </script>
+</body>
+</html>
